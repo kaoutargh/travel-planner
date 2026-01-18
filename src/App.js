@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import TravelForm from "./components/TravelForm";
+import DestinationList from "./components/DestinationList";
 
 function App() {
+  const [destinations, setDestinations] = useState([]);
+
+  const addDestination = (destination) => {
+    setDestinations([...destinations, destination]);
+  };
+
+  const deleteDestination = (index) => {
+    const updated = destinations.filter((_, i) => i !== index);
+    setDestinations(updated);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar />
+      <div className="container">
+        <TravelForm addDestination={addDestination} />
+        <DestinationList
+          destinations={destinations}
+          deleteDestination={deleteDestination}
+        />
+      </div>
     </div>
   );
 }
